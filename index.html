@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sustainable Travel 🌍</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #2D9E6B;
+    --green-light: #E8F8F0;
+    --green-mid: #A8DFC4;
+    --amber: #F5A623;
+    --amber-light: #FEF3DC;
+    --teal: #1A8A9A;
+    --teal-light: #E0F5F8;
+    --coral: #E8604C;
+    --coral-light: #FDECEA;
+    --bg: #F7FBF4;
+    --card-bg: #FFFFFF;
+    --text: #1A2E1F;
+    --text-muted: #5A7360;
+    --border: #D4EBD8;
+    --shadow: 0 4px 20px rgba(45,158,107,0.12);
+    --shadow-hover: 0 8px 32px rgba(45,158,107,0.2);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 50%, #40916C 100%);
+    padding: 72px 24px 80px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.06) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 20%, rgba(255,255,255,0.04) 0%, transparent 40%);
+  }
+  .hero-emoji {
+    font-size: 64px;
+    display: block;
+    margin-bottom: 16px;
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .hero h1 {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: clamp(36px, 6vw, 64px);
+    color: #fff;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    position: relative;
+  }
+  .hero-ko {
+    font-size: 22px;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .hero-def {
+    max-width: 620px;
+    margin: 0 auto 28px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 16px;
+    padding: 18px 24px;
+    font-size: 17px;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.7;
+    position: relative;
+  }
+  .hero-def strong { color: #A8DFC4; }
+  .hero-def .ko-hint { font-size: 15px; color: rgba(255,255,255,0.6); margin-top: 6px; display: block; }
+  .scroll-hint {
+    font-size: 15px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 16px;
+    position: relative;
+    animation: bounce 1.5s ease-in-out infinite;
+  }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(4px)} }
+
+  /* ── SECTION HEADER ── */
+  .section {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 56px 24px;
+  }
+  .sec-title {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .sec-title h2 {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 38px;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .sec-title p { font-size: 18px; color: var(--text-muted); }
+  .badge {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ── 3 PILLAR CARDS ── */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .pillar-card {
+    background: var(--card-bg);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: default;
+  }
+  .pillar-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+  }
+  .pillar-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+  }
+  .pillar-img-placeholder {
+    width: 100%;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+  }
+  .pillar-body { padding: 20px 22px 24px; }
+  .pillar-icon-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .pillar-emoji { font-size: 32px; }
+  .pillar-title-en {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 26px;
+  }
+  .pillar-title-ko { font-size: 15px; color: var(--text-muted); }
+  .keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0;
+  }
+  .kw {
+    font-size: 14px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 20px;
+  }
+  .examples { list-style: none; }
+  .examples li {
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .examples li:last-child { border-bottom: none; }
+  .ex-en { font-weight: 700; color: var(--text); }
+  .ex-ko { font-size: 14px; color: var(--text-muted); }
+
+  /* green theme */
+  .c-green .pillar-img-placeholder { background: #C7E8D8; }
+  .c-green .badge { background: #D4F2E5; color: #1B6B43; }
+  .c-green .pillar-title-en { color: var(--green); }
+  .c-green .kw { background: var(--green-light); color: #1B6B43; }
+  /* amber */
+  .c-amber .pillar-img-placeholder { background: #FDECC0; }
+  .c-amber .badge { background: var(--amber-light); color: #8A5900; }
+  .c-amber .pillar-title-en { color: #C47D00; }
+  .c-amber .kw { background: var(--amber-light); color: #8A5900; }
+  /* teal */
+  .c-teal .pillar-img-placeholder { background: #BDE8EE; }
+  .c-teal .badge { background: var(--teal-light); color: #0D5E6A; }
+  .c-teal .pillar-title-en { color: var(--teal); }
+  .c-teal .kw { background: var(--teal-light); color: #0D5E6A; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    text-align: center;
+    padding: 12px 0 0;
+    font-size: 28px;
+    letter-spacing: 8px;
+    opacity: 0.3;
+  }
+
+  /* ── INCENTIVE SECTION ── */
+  .incentive-section {
+    background: linear-gradient(180deg, #F7FBF4 0%, #EDF7F1 100%);
+  }
+
+  .why-box {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    background: var(--card-bg);
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    padding: 26px 28px;
+    margin-bottom: 36px;
+    box-shadow: var(--shadow);
+  }
+  .why-icon { font-size: 36px; flex-shrink: 0; margin-top: 2px; }
+  .why-text p { line-height: 1.7; margin-bottom: 8px; }
+  .why-text p:last-child { margin-bottom: 0; }
+  .why-en { font-size: 18px; font-weight: 700; color: var(--text); }
+  .why-ko { font-size: 15px; color: var(--text-muted); font-weight: 600; }
+
+  .inc-type-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .inc-type-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 800;
+    border: 2px solid transparent;
+  }
+  .inc-type-chip span { font-size: 14px; font-weight: 600; opacity: 0.75; }
+  .ic-money { background: #FEF3DC; color: #7A4E00; border-color: #F5D89A; }
+  .ic-fun   { background: #EDE8FF; color: #4A2D8A; border-color: #C4B4F0; }
+
+  .inc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  .inc-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 24px 22px;
+    box-shadow: var(--shadow);
+    border: 2px solid transparent;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .inc-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+
+  .ic-eco  { border-color: #B6E8D0; }
+  .ic-eco2 { border-color: #F5D89A; }
+  .ic-com  { border-color: #B8D8F0; }
+
+  .inc-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .inc-emoji { font-size: 38px; }
+  .inc-tag {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .ic-eco  .inc-tag { background: var(--green-light); color: var(--green-dark, #1B5E35); }
+  .ic-eco2 .inc-tag { background: var(--amber-light); color: #7A4E00; }
+  .ic-com  .inc-tag { background: var(--teal-light);  color: #0D5E6A; }
+
+  .inc-action-en {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.5;
+    margin-bottom: 4px;
+  }
+  .inc-action-ko {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+  .inc-reward {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--green-light);
+    border-radius: 14px;
+    padding: 14px 16px;
+    border: 1.5px dashed var(--green-mid);
+  }
+  .ic-eco2 .inc-reward { background: var(--amber-light); border-color: #F5C97A; }
+  .ic-com  .inc-reward { background: var(--teal-light);  border-color: #8ACDE0; }
+
+  .reward-arrow {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--green);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .ic-eco2 .reward-arrow { color: var(--amber); }
+  .ic-com  .reward-arrow { color: var(--teal); }
+
+  .reward-en { font-size: 16px; font-weight: 800; color: var(--text); line-height: 1.4; margin-bottom: 3px; }
+  .reward-ko { font-size: 13px; color: var(--text-muted); font-weight: 600; }
+
+  /* think box */
+  .think-box {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 28px 28px 24px;
+    box-shadow: var(--shadow);
+    border: 2px solid #D4EBD8;
+  }
+  .think-title {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 26px;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+  .think-title span { font-size: 18px; font-family: 'Nunito', sans-serif; color: var(--text-muted); font-weight: 700; }
+  .think-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .think-item {}
+  .think-q-en {
+    display: block;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--green);
+    margin-bottom: 4px;
+  }
+  .think-q-ko {
+    display: block;
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .think-list { list-style: none; padding: 0; }
+  .think-list li {
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border);
+    line-height: 1.5;
+  }
+  .think-list li:last-child { border-bottom: none; }
+  .tl-en { display: block; font-size: 16px; font-weight: 700; color: var(--text); }
+  .tl-ko { display: block; font-size: 13px; color: var(--text-muted); font-weight: 600; }
+
+  /* ── FOOTER TIP ── */
+  .footer-tip {
+    background: linear-gradient(135deg, #1B4332, #2D6A4F);
+    padding: 40px 24px;
+    text-align: center;
+  }
+  .footer-tip p {
+    color: rgba(255,255,255,0.85);
+    font-size: 19px;
+    line-height: 1.8;
+    max-width: 640px;
+    margin: 0 auto 8px;
+  }
+  .footer-tip .tip-ko { font-size: 16px; color: rgba(255,255,255,0.55); }
+
+  /* ── ANIMATIONS ── */
+  .fade-in { animation: fadeIn 0.4s ease forwards; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+  @media (max-width: 600px) {
+    .pillars { grid-template-columns: 1fr; }
+    .inc-grid { grid-template-columns: 1fr; }
+    .think-grid { grid-template-columns: 1fr; }
+    .why-box { flex-direction: column; }
+  }
+
+  .teacher-credit {
+    background: #111;
+    text-align: center;
+    padding: 20px 24px;
+  }
+  .teacher-credit p {
+    color: rgba(255,255,255,0.45);
+    font-size: 14px;
+    margin: 0 0 2px;
+    letter-spacing: 0.03em;
+  }
+  .teacher-credit .teacher-name {
+    color: rgba(255,255,255,0.7);
+    font-size: 15px;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-emoji">🌍</span>
+  <h1>Sustainable Travel</h1>
+  <p class="hero-ko">지속가능한 여행이란?</p>
+  <div class="hero-def">
+    Traveling in a way that <strong>protects the environment</strong>,
+    <strong>supports local people</strong>, and
+    <strong>respects local culture</strong> —
+    so future generations can enjoy the same places too.
+    <span class="ko-hint">환경을 보호하고, 지역 주민을 돕고, 문화를 존중하는 여행 → 미래 세대도 같은 곳을 즐길 수 있도록!</span>
+  </div>
+  <p class="scroll-hint">↓ 아래로 스크롤해서 알아보기</p>
+</div>
+
+<!-- 3 KEYS -->
+<div class="section">
+  <div class="sec-title">
+    <h2>3 Keys to Sustainable Travel 🔑</h2>
+    <p>지속가능한 여행의 3가지 핵심 — 각 카드에서 중요한 내용을 확인해보세요!</p>
+  </div>
+
+  <div class="pillars">
+
+    <!-- Environment -->
+    <div class="pillar-card c-green">
+      <div class="pillar-img-placeholder">🌿</div>
+      <div class="pillar-body">
+        <span class="badge">Key 1</span>
+        <div class="pillar-icon-row">
+          <span class="pillar-emoji">🌱</span>
+          <div>
+            <div class="pillar-title-en">Environment</div>
+            <div class="pillar-title-ko">환경 보호</div>
+          </div>
+        </div>
+        <div class="keywords">
+          <span class="kw">carbon footprint 탄소발자국</span>
+          <span class="kw">eco-friendly 친환경</span>
+          <span class="kw">wildlife 야생동물</span>
+          <span class="kw">renewable energy 재생에너지</span>
+        </div>
+        <ul class="examples">
+          <li><span class="ex-en">🚴 Use public transport or bikes</span><br><span class="ex-ko">대중교통이나 자전거 이용하기</span></li>
+          <li><span class="ex-en">☀️ Stay at solar-powered eco hotels</span><br><span class="ex-ko">태양광 친환경 숙소에 머물기</span></li>
+          <li><span class="ex-en">🚫 Avoid single-use plastics</span><br><span class="ex-ko">일회용 플라스틱 피하기</span></li>
+          <li><span class="ex-en">🐾 Don't disturb wildlife</span><br><span class="ex-ko">야생동물 서식지 방해 금지</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Local Economy -->
+    <div class="pillar-card c-amber">
+      <div class="pillar-img-placeholder">🛍️</div>
+      <div class="pillar-body">
+        <span class="badge">Key 2</span>
+        <div class="pillar-icon-row">
+          <span class="pillar-emoji">💰</span>
+          <div>
+            <div class="pillar-title-en">Local Economy</div>
+            <div class="pillar-title-ko">지역 경제 지원</div>
+          </div>
+        </div>
+        <div class="keywords">
+          <span class="kw">local business 현지 사업체</span>
+          <span class="kw">fair trade 공정무역</span>
+          <span class="kw">income 수입·소득</span>
+          <span class="kw">souvenir 기념품</span>
+        </div>
+        <ul class="examples">
+          <li><span class="ex-en">🍜 Eat at local restaurants, not chains</span><br><span class="ex-ko">체인점 대신 현지 식당에서 식사</span></li>
+          <li><span class="ex-en">🎨 Buy handmade souvenirs from local artists</span><br><span class="ex-ko">현지 장인의 수공예품 구매</span></li>
+          <li><span class="ex-en">🏡 Choose locally-owned guesthouses</span><br><span class="ex-ko">현지인 운영 숙소 선택</span></li>
+          <li><span class="ex-en">🗺️ Hire local guides for tours</span><br><span class="ex-ko">현지 가이드 고용하기</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Local Community -->
+    <div class="pillar-card c-teal">
+      <div class="pillar-img-placeholder">🤝</div>
+      <div class="pillar-body">
+        <span class="badge">Key 3</span>
+        <div class="pillar-icon-row">
+          <span class="pillar-emoji">👥</span>
+          <div>
+            <div class="pillar-title-en">Local Community</div>
+            <div class="pillar-title-ko">지역 사회 존중</div>
+          </div>
+        </div>
+        <div class="keywords">
+          <span class="kw">culture 문화</span>
+          <span class="kw">respect 존중</span>
+          <span class="kw">tradition 전통</span>
+          <span class="kw">permission 허락</span>
+        </div>
+        <ul class="examples">
+          <li><span class="ex-en">👋 Learn basic local language greetings</span><br><span class="ex-ko">현지 언어로 기본 인사 배우기</span></li>
+          <li><span class="ex-en">👘 Respect dress codes & local customs</span><br><span class="ex-ko">복장 규정·문화 관습 존중</span></li>
+          <li><span class="ex-en">🎭 Join community-based tours</span><br><span class="ex-ko">지역 공동체 투어 참여</span></li>
+          <li><span class="ex-en">📸 Ask before taking photos</span><br><span class="ex-ko">사진 찍기 전 허락 구하기</span></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider">✦ ✦ ✦</div>
+
+<!-- INCENTIVE SECTION -->
+<div class="incentive-section">
+  <div class="section">
+
+    <div class="sec-title">
+      <h2>🎁 Why Would Travelers Choose This? </h2>
+      <p>좋은 여행상품에는 <strong>소비자 유인책</strong>이 필요해요!</p>
+    </div>
+
+    <!-- WHY INCENTIVES MATTER -->
+    <div class="why-box">
+      <div class="why-icon">💡</div>
+      <div class="why-text">
+        <p class="why-en">To make a <strong>sustainable travel product</strong> attractive, you need <strong>incentives</strong> — special rewards that make travelers <em>want</em> to choose your product over others.</p>
+        <p class="why-ko">지속가능한 여행상품을 매력적으로 만들려면 <strong>유인책(incentive)</strong>이 필요해요 — 여행자가 다른 상품 대신 우리 상품을 <em>선택하고 싶게</em> 만드는 특별한 혜택이에요.</p>
+      </div>
+    </div>
+
+    <!-- INCENTIVE TYPE LABEL -->
+    <div class="inc-type-row">
+      <div class="inc-type-chip ic-money">💸 Economic Incentives <span>경제적 유인책</span></div>
+      <div class="inc-type-chip ic-fun">🎉 Fun &amp; Experience Incentives <span>재미·경험 유인책</span></div>
+    </div>
+
+    <!-- INCENTIVE CARDS GRID -->
+    <div class="inc-grid">
+
+      <div class="inc-card ic-eco">
+        <div class="inc-top">
+          <span class="inc-emoji">☕</span>
+          <span class="inc-tag">Environment</span>
+        </div>
+        <p class="inc-action-en">If you use a reusable bottle for the whole trip…</p>
+        <p class="inc-action-ko">여행 내내 개인 텀블러를 사용하면…</p>
+        <div class="inc-reward">
+          <span class="reward-arrow">→</span>
+          <div>
+            <p class="reward-en">🎫 Get a FREE coffee coupon at a local café!</p>
+            <p class="reward-ko">현지 카페 무료 커피 쿠폰 증정!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="inc-card ic-eco">
+        <div class="inc-top">
+          <span class="inc-emoji">🚶</span>
+          <span class="inc-tag">Environment</span>
+        </div>
+        <p class="inc-action-en">If you join our plogging tour (pick up trash while jogging)…</p>
+        <p class="inc-action-ko">플로깅 투어(조깅하며 쓰레기 줍기)에 참여하면…</p>
+        <div class="inc-reward">
+          <span class="reward-arrow">→</span>
+          <div>
+            <p class="reward-en">🌿 Get a local eco-snack box for free!</p>
+            <p class="reward-ko">현지 친환경 스낵 박스 무료 증정!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="inc-card ic-eco2">
+        <div class="inc-top">
+          <span class="inc-emoji">🛍️</span>
+          <span class="inc-tag">Local Economy</span>
+        </div>
+        <p class="inc-action-en">If you spend over 20,000 won at local shops…</p>
+        <p class="inc-action-ko">현지 가게에서 2만원 이상 구매하면…</p>
+        <div class="inc-reward">
+          <span class="reward-arrow">→</span>
+          <div>
+            <p class="reward-en">💳 Get 10% discount on your next tour booking!</p>
+            <p class="reward-ko">다음 투어 예약 시 10% 할인 쿠폰 지급!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="inc-card ic-eco2">
+        <div class="inc-top">
+          <span class="inc-emoji">🍽️</span>
+          <span class="inc-tag">Local Economy</span>
+        </div>
+        <p class="inc-action-en">If you eat at 3 or more local restaurants during the trip…</p>
+        <p class="inc-action-ko">여행 중 현지 식당 3곳 이상 방문하면…</p>
+        <div class="inc-reward">
+          <span class="reward-arrow">→</span>
+          <div>
+            <p class="reward-en">🗺️ Receive a special "Local Foodie" digital badge + map!</p>
+            <p class="reward-ko">"로컬 푸디" 디지털 배지 + 현지 맛집 지도 증정!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="inc-card ic-com">
+        <div class="inc-top">
+          <span class="inc-emoji">📸</span>
+          <span class="inc-tag">Local Community</span>
+        </div>
+        <p class="inc-action-en">If you complete the "Respectful Traveler" checklist…</p>
+        <p class="inc-action-ko">"존중하는 여행자" 체크리스트를 완료하면…</p>
+        <div class="inc-reward">
+          <span class="reward-arrow">→</span>
+          <div>
+            <p class="reward-en">🏅 Get a shareable certificate + SNS sticker pack!</p>
+            <p class="reward-ko">공유 가능한 수료증 + SNS 스티커 팩 증정!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="inc-card ic-com">
+        <div class="inc-top">
+          <span class="inc-emoji">🌱</span>
+          <span class="inc-tag">Local Community</span>
+        </div>
+        <p class="inc-action-en">If you join a local workshop (cooking, craft, or language)…</p>
+        <p class="inc-action-ko">현지 워크숍(요리·공예·언어)에 참여하면…</p>
+        <div class="inc-reward">
+          <span class="reward-arrow">→</span>
+          <div>
+            <p class="reward-en">🎁 Receive a handmade gift from the local community!</p>
+            <p class="reward-ko">지역 주민이 만든 수공예 선물 증정!</p>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /inc-grid -->
+
+    <!-- THINK ABOUT IT BOX -->
+    <div class="think-box">
+      <div class="think-title">🧠 Think About It! &nbsp;<span>생각해봐요!</span></div>
+      <div class="think-grid">
+        <div class="think-item">
+          <span class="think-q-en">What makes an incentive EFFECTIVE?</span>
+          <span class="think-q-ko">좋은 유인책의 조건은?</span>
+          <ul class="think-list">
+            <li><span class="tl-en">It must feel <strong>valuable</strong> to the traveler</span><span class="tl-ko">여행자에게 <strong>가치 있게</strong> 느껴져야 해요</span></li>
+            <li><span class="tl-en">It should be <strong>easy</strong> to get</span><span class="tl-ko"><strong>받기 쉬워야</strong> 해요</span></li>
+            <li><span class="tl-en">It should align with the <strong>sustainable travel goal</strong></span><span class="tl-ko">지속가능한 여행 목표와 <strong>연결</strong>되어야 해요</span></li>
+          </ul>
+        </div>
+        <div class="think-item">
+          <span class="think-q-en">Types of incentives you can use:</span>
+          <span class="think-q-ko">사용할 수 있는 유인책 유형:</span>
+          <ul class="think-list">
+            <li><span class="tl-en">💸 <strong>Discounts &amp; coupons</strong> — save money</span><span class="tl-ko">💸 <strong>할인·쿠폰</strong> — 비용 절약</span></li>
+            <li><span class="tl-en">🎁 <strong>Free gifts</strong> — surprise rewards</span><span class="tl-ko">🎁 <strong>무료 선물</strong> — 깜짝 보상</span></li>
+            <li><span class="tl-en">🏅 <strong>Badges &amp; certificates</strong> — pride &amp; sharing</span><span class="tl-ko">🏅 <strong>배지·수료증</strong> — 자부심·공유</span></li>
+            <li><span class="tl-en">🌟 <strong>Unique experiences</strong> — memories</span><span class="tl-ko">🌟 <strong>특별 경험</strong> — 추억 만들기</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER TIP -->
+<div class="footer-tip">
+  <p>🌏 Remember: <strong>Good travel = Good for the planet + Good for local people</strong></p>
+  <p class="tip-ko">좋은 여행 = 지구에도 좋고 + 현지 사람들에게도 좋은 여행!</p>
+</div>
+
+<div class="teacher-credit">
+  <p>신일비즈니스고등학교</p>
+  <p class="teacher-name">영어과 최재연T</p>
+</div>
+
+
+</body>
+</html>
